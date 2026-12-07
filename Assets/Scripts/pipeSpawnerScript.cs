@@ -2,20 +2,31 @@ using UnityEngine;
 
 public class pipeSpawnerScript : MonoBehaviour
 {
+    private const float SpawnMargin = 0.75f;
+
     public GameObject pipe;
     public float spawnRate = 4;
     public float heightOffset = 10;
     private float timer;
     private PipeScript pipeSpeedSettings;
     private float baseMoveSpeed;
+    private Camera gameCamera;
 
     void Start()
     {
         PipeScript.ResetSpeed();
+        gameCamera = Camera.main;
 
         if (pipe == null)
         {
             Debug.LogError("PIPE PREFAB MISSING", this);
+            enabled = false;
+            return;
+        }
+
+        if (gameCamera == null)
+        {
+            Debug.LogError("MAIN CAMERA MISSING", this);
             enabled = false;
             return;
         }
@@ -29,6 +40,13 @@ public class pipeSpawnerScript : MonoBehaviour
         }
 
         baseMoveSpeed = pipeSpeedSettings.CurrentMoveSpeed;
+        if (baseMoveSpeed <= 0f)
+        {
+            Debug.LogError("PIPE BASE MOVE SPEED MUST BE GREATER THAN ZERO", this);
+            enabled = false;
+            return;
+        }
+
         SpawnPipe();
     }
 
@@ -49,10 +67,14 @@ public class pipeSpawnerScript : MonoBehaviour
 
     void SpawnPipe()
     {
-
         float lowest = transform.position.y - heightOffset;
         float highest = transform.position.y + heightOffset;
+        float cameraDepth = Mathf.Abs(transform.position.z - gameCamera.transform.position.z);
+        float rightEdge = gameCamera.ViewportToWorldPoint(new Vector3(1f, 0.5f, cameraDepth)).x;
 
-        Instantiate(pipe, new Vector3(transform.position.x, Random.Range(lowest, highest), 0), transform.rotation);
+        Instantiate(
+            pipe,
+            new Vector3(rightEdge + SpawnMargin, Random.Range(lowest, highest), transform.position.z),
+            transform.rotation);
     }
 }

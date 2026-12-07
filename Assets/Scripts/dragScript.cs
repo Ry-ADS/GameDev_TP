@@ -76,24 +76,25 @@ public class DragObject2D : MonoBehaviour
             return;
         }
 
+        Pointer pointer = Pointer.current;
         if (camera == null || boxCollider == null || topPipeSpriteRenderer == null ||
-            bottomPipeSpriteRenderer == null || Mouse.current == null)
+            bottomPipeSpriteRenderer == null || pointer == null)
         {
             isDragging = false;
             StopDragSound();
             return;
         }
 
-        Vector3 mouseWorldPos = GetMouseWorldPos();
+        Vector3 pointerWorldPos = GetPointerWorldPos(pointer);
 
-        if (Mouse.current.leftButton.wasPressedThisFrame && boxCollider.OverlapPoint(mouseWorldPos))
+        if (pointer.press.wasPressedThisFrame && boxCollider.OverlapPoint(pointerWorldPos))
         {
-            offset = transform.position - mouseWorldPos;
+            offset = transform.position - pointerWorldPos;
             isDragging = true;
             PlayDragSound();
         }
 
-        if (Mouse.current.leftButton.wasReleasedThisFrame)
+        if (pointer.press.wasReleasedThisFrame)
         {
             isDragging = false;
             StopDragSound();
@@ -101,7 +102,7 @@ public class DragObject2D : MonoBehaviour
 
         if (isDragging)
         {
-            Vector3 position = mouseWorldPos + offset;
+            Vector3 position = pointerWorldPos + offset;
             float cameraDepth = camera.WorldToScreenPoint(transform.position).z;
             float viewportBottom = camera.ViewportToWorldPoint(new Vector3(0.5f, 0f, cameraDepth)).y;
             float viewportTop = camera.ViewportToWorldPoint(new Vector3(0.5f, 1f, cameraDepth)).y;
@@ -145,12 +146,12 @@ public class DragObject2D : MonoBehaviour
         }
     }
 
-    private Vector3 GetMouseWorldPos()
+    private Vector3 GetPointerWorldPos(Pointer pointer)
     {
-        Vector3 mousePoint = Mouse.current.position.ReadValue();
+        Vector3 pointerPosition = pointer.position.ReadValue();
 
-        mousePoint.z = camera.WorldToScreenPoint(transform.position).z;
+        pointerPosition.z = camera.WorldToScreenPoint(transform.position).z;
 
-        return camera.ScreenToWorldPoint(mousePoint);
+        return camera.ScreenToWorldPoint(pointerPosition);
     }
 }

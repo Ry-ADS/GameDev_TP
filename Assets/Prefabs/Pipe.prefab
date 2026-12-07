@@ -420,9 +420,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   initialMoveSpeed: 8
-  speedMultiplier: 0.2
+  speedMultiplier: 0.05
   maxMoveSpeed: 50
   killZone: -50
+  despawnMargin: 5
 --- !u!114 &3145787934969767033
 MonoBehaviour:
   m_ObjectHideFlags: 0
