@@ -483,7 +483,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 7.27, y: 56.43}
+  m_Size: {x: 11.14, y: 56.43}
   m_EdgeRadius: 0
 --- !u!82 &2755530138115151062
 AudioSource:
