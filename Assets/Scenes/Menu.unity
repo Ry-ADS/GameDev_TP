@@ -168,6 +168,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2732275147987275200, guid: 2defaf118362e2c41b69ac5166541423, type: 3}
+      propertyPath: prewarm
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2732275147987275200, guid: 2defaf118362e2c41b69ac5166541423, type: 3}
       propertyPath: ShapeModule.m_Scale.x
       value: 9.28
       objectReference: {fileID: 0}
